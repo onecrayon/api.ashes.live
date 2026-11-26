@@ -43,6 +43,10 @@ class ApplicationSettings(BaseSettings):
     sendgrid_invite_template: str | None = None
     sendgrid_reset_template: str | None = None
 
+    # Maintenance mode
+    maintenance_mode: bool = False
+    maintenance_mode_description: str = "Disallowed: site is in maintenance mode."
+
     @property
     def access_token_expiry(self) -> int:
         """Token expiry in minutes"""

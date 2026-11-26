@@ -2,8 +2,10 @@
 
 import logging
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from starlette.responses import JSONResponse
+from starlette.status import HTTP_400_BAD_REQUEST
 
 from . import views
 from .environment import settings
@@ -23,6 +25,30 @@ app = FastAPI(
     docs_url="/",
     redoc_url="/redoc",
 )
+
+
+# Create our "maintenance mode" middleware, which allows preventing operations that
+#  could lead to database writes while the site is in maintenance.
+@app.middleware("http")
+async def maintenance_mode_middleware(request: Request, call_next):
+    """Returns an error on POST, PATCH, PUT, and DELETE while in maintenance mode
+
+    Always allows authentication token management, however.
+    """
+    if (
+        settings.maintenance_mode
+        and request.method in ("POST", "PATCH", "PUT", "DELETE")
+        and request.url.path != "/v2/token"
+    ):
+        return JSONResponse(
+            status_code=HTTP_400_BAD_REQUEST,
+            content={
+                "detail": settings.maintenance_mode_description,
+            },
+        )
+    response = await call_next(request)
+    return response
+
 
 # Setup CORS rules to ensure that we can access the API from our front-end apps
 # We have to use the regex option, because for some reason the proper header isn't sent otherwise.
