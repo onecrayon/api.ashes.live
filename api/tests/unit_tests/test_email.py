@@ -1,6 +1,5 @@
 import api.utils.email as email_utils
-
-from .. import utils
+from api.tests import utils
 
 
 def _set_sender_settings(
