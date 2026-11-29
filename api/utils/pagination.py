@@ -1,9 +1,7 @@
 import inspect
 import urllib.parse
-from typing import Any
 
 from sqlalchemy import select
-from sqlalchemy.orm import Query
 from sqlalchemy.sql import Select
 
 from api import db
@@ -12,19 +10,29 @@ from api.schemas.pagination import PaginationOptions
 
 
 def replace_offset(url: str, offset: int) -> str:
-    """Updates the offset in the given URL's query string"""
-    url = urllib.parse.urlparse(url)
+    """Updates the offset in the given URL's query string
+
+    If there is a site_host defined, also ensures that the host is set properly.
+    """
+    url = urllib.parse.urlsplit(url)
     query_params = urllib.parse.parse_qs(url.query)
     if offset == 0 and "offset" in query_params:
         del query_params["offset"]
     else:
-        query_params["offset"] = [offset]
+        query_params["offset"] = [str(offset)]
     encoded_query = urllib.parse.urlencode(query_params, doseq=True)
-    # Force HTTPS (unfortunately Render performs some hijinks that result in the scheme improperly being reported
-    #  as HTTP internally)
+    # Force HTTPS (unfortunately hosts often perform some hijinks that result in the
+    #  scheme improperly being reported as HTTP internally)
     scheme = "https" if settings.env == "production" else url.scheme
-    return urllib.parse.ParseResult(
-        scheme, url.netloc, url.path, url.params, encoded_query, url.fragment
+    # Also need to overload the host, since a reverse proxy in front will otherwise
+    #  result in nonsense getting used
+    host = url.netloc if settings.site_host is None else settings.site_host
+    return urllib.parse.SplitResult(
+        scheme=scheme,
+        netloc=host,
+        path=url.path,
+        query=encoded_query,
+        fragment=url.fragment,
     ).geturl()
 
 
