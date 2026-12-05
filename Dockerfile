@@ -2,10 +2,22 @@ FROM python:3.13.18 AS development_build
 
 # This is only available at build, and is a required variable
 ARG ENV
+# We need to map to the host system's user/group to ensure that anything in the container that
+#  writes to the shared volume doesn't end up mapping it to the host's root user. To do this,
+#  we have to pass through the numeric user and group IDs and setup a container-side home
+#  directory to ensure things that write caches to home don't fail
+ARG UID
+ARG GID
+
+RUN groupadd --gid "${GID}" dev \
+ && useradd --uid "${UID}" --gid "${GID}" --create-home --shell /bin/bash dev
 
 # These provide default environment variable definitions; can be overridden at runtime through
 #  `-e` commandline argument or env_file
 ENV ENV=${ENV} \
+  # Local dev:dev usergroup
+  HOME=/home/dev \
+  PATH="/home/dev/.local/bin:${PATH}" \
   # python:
   PYTHONFAULTHANDLER=1 \
   PYTHONUNBUFFERED=1 \
@@ -53,6 +65,8 @@ RUN echo "$ENV" \
 # This is a special case used as a code entrypoint:
 COPY ./docker/gunicorn.sh /
 RUN chmod +x '/gunicorn.sh'
+
+USER dev
 
 
 # The following stage is only for production deployments.

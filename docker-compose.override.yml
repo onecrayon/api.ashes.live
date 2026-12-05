@@ -22,6 +22,9 @@ services:
             target: development_build
             args:
                 ENV: local
+                UID: ${UID:-1000}
+                GID: ${GID:-1000}
+        user: "${UID:-1000}:${GID:-1000}"
         init: true
         depends_on:
             - postgres
