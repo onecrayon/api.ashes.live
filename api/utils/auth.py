@@ -2,7 +2,7 @@ import uuid
 from datetime import timedelta
 
 import bcrypt
-from jose import jwt
+import jwt
 
 from api.environment import settings
 from api.utils.dates import utcnow
