@@ -1,6 +1,5 @@
-from datetime import datetime
-
 from api import db
+from api.utils.dates import utcnow
 
 
 class PhoenixDice(db.AlchemyBase):
@@ -11,4 +10,4 @@ class PhoenixDice(db.AlchemyBase):
         db.Boolean, nullable=False, default=False, index=True
     )
     desired_sets = db.Column(db.BigInteger, nullable=False, default=1)
-    created = db.Column(db.UTCTimestamp, default=datetime.utcnow)
+    created = db.Column(db.UTCTimestamp, default=utcnow)

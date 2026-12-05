@@ -1,6 +1,5 @@
-from datetime import datetime
-
 from api import db
+from api.utils.dates import utcnow
 
 from .ashes_500 import Ashes500Revision
 from .card import Card
@@ -35,10 +34,8 @@ class Deck(db.AlchemyBase):
     is_exported = db.Column(db.Boolean, nullable=False, default=False)
     # This is not a ForeignKey because it's usually null
     preconstructed_release = db.Column(db.BigInteger, index=True)
-    created = db.Column(db.UTCTimestamp, default=datetime.utcnow, index=True)
-    modified = db.Column(
-        db.UTCTimestamp, default=datetime.utcnow, onupdate=datetime.utcnow, index=True
-    )
+    created = db.Column(db.UTCTimestamp, default=utcnow, index=True)
+    modified = db.Column(db.UTCTimestamp, default=utcnow, onupdate=utcnow, index=True)
     ashes_500_score = db.Column(db.BigInteger, nullable=True, default=None)
     ashes_500_revision_id = db.Column(
         db.BigInteger, db.ForeignKey(Ashes500Revision.id), nullable=True, default=None
