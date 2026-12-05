@@ -14,32 +14,29 @@ packages =[
 ]
 
 [tool.poetry.dependencies]
-python = "^3.13.1"
-fastapi = "^0.141.1"
-gunicorn = "^26.2.0"
+python = "^3.13"
+fastapi = "^0.165.2"
+gunicorn = "^27.0.1"
 sqlalchemy = "^2.0.43"
 alembic = "^1.4.2"
 psycopg2 = "^2.8.5"
 python-jose = {extras = ["cryptography"], version = "^3.2.0"}
 bcrypt = "^5.0.0"
-python-multipart = "^0.0.32"
+python-multipart = "^0.0.34"
 email-validator = "^2.2.0"
 # Install uvicorn with the pieces from uvicorn[standard] that we will actually use
-uvicorn = "^0.52.4"
-uvloop = "^0.22.1"
-httptools = "^0.8.0"
+uvicorn = "^0.55.0"
+uvloop = "^0.23.0"
+httptools = "^0.9.0"
 pydantic-settings = "^2.4.0"
-httpx = "^0.28.1"
+httpx = "^0.29.0"
 sendgrid = "^6.12.4"
-# Pin greenlet (a dependency of SQLAlchemy) because the latest version wheels aren't
-#  building in my prod webhost
-greenlet = "==3.2.5"
 
 [tool.poetry.group.dev.dependencies]
 # These are used by the test suite
 pytest = "^9.1.1"
 pytest-cov = "^7.1.0"
-sqlalchemy-utils = "^0.42.1"
+sqlalchemy-utils = "^0.43.0"
 freezegun = "^1.1.0"
 # These are used by `make format`
 black = "^26.5.1"

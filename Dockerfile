@@ -1,4 +1,4 @@
-FROM python:3.13.15 AS development_build
+FROM python:3.13.18 AS development_build
 
 # This is only available at build, and is a required variable
 ARG ENV
@@ -16,7 +16,7 @@ ENV ENV=${ENV} \
   PIP_DISABLE_PIP_VERSION_CHECK=on \
   PIP_DEFAULT_TIMEOUT=100 \
   # poetry:
-  POETRY_VERSION=2.4.2 \
+  POETRY_VERSION=2.5.2 \
   POETRY_VIRTUALENVS_CREATE=false \
   POETRY_CACHE_DIR='/var/cache/pypoetry'
 
