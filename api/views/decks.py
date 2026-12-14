@@ -6,6 +6,7 @@ import httpx
 from fastapi import APIRouter, Depends, Query, Request, Response, status
 from pydantic import UUID4
 from sqlalchemy import and_, delete, or_, select, update
+from sqlalchemy.dialects.postgresql import distinct_on
 
 from api import db
 from api.depends import (
@@ -312,7 +313,7 @@ def get_deck(
             Release.is_legacy.is_(bool(deck_dict.get("is_legacy"))),
         )
         .order_by(Release.id.asc())
-        .distinct(Release.id)
+        .ext(distinct_on(Release.id))
     )
     release_results = session.execute(stmt).all()
     release_data = []

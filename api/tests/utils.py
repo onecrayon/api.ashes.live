@@ -1,6 +1,6 @@
 import random
 import string
-from datetime import datetime, timedelta
+from datetime import timedelta
 
 from api import db, models
 from api.environment import settings

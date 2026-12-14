@@ -1,8 +1,9 @@
 import uuid
 
+import jwt
 from fastapi import Depends
 from fastapi.security import OAuth2PasswordBearer
-from jose import JWTError, jwt
+from jwt.exceptions import InvalidTokenError
 from sqlalchemy import select
 
 from .db import Session, SessionLocal
@@ -42,7 +43,7 @@ def get_auth_token(token: str | None = Depends(oauth2_scheme)) -> dict | None:
     try:
         payload = jwt.decode(token, settings.secret_key, algorithms=["HS256"])
         return payload
-    except JWTError:
+    except InvalidTokenError:
         raise CredentialsException()
 
 

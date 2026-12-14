@@ -1,10 +1,10 @@
 import uuid
 from datetime import timedelta
 
+import jwt
 from fastapi import status
 from fastapi.testclient import TestClient
 from freezegun import freeze_time
-from jose import jwt
 from sqlalchemy import select
 
 import api.views.players

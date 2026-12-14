@@ -3,8 +3,7 @@ from collections import namedtuple
 from sendgrid.helpers.mail.exceptions import SendGridException
 
 import api.utils.email as email_utils
-
-from .. import utils
+from api.tests import utils
 
 # Define utility functions
 Response = namedtuple("Response", ["status_code", "body"])

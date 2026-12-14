@@ -1,6 +1,5 @@
-from datetime import datetime
-
 from api import db
+from api.utils.dates import utcnow
 
 from .card import Card
 
@@ -10,7 +9,7 @@ class Ashes500Revision(db.AlchemyBase):
     id = db.Column(db.BigInteger, primary_key=True, autoincrement=True)
     entity_id = db.Column(db.BigInteger, nullable=False, index=True)
     description = db.Column(db.Text)
-    created = db.Column(db.UTCTimestamp, default=datetime.utcnow, index=True)
+    created = db.Column(db.UTCTimestamp, default=utcnow, index=True)
 
 
 class Ashes500Value(db.AlchemyBase):

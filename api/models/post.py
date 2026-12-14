@@ -1,6 +1,5 @@
-from datetime import datetime
-
 from api import db
+from api.utils.dates import utcnow
 
 from .user import User
 
@@ -33,10 +32,8 @@ class Post(db.AlchemyBase):
     original_title = db.Column(db.String(255))
     original_text = db.Column(db.Text)
     moderation_notes = db.Column(db.Text)
-    created = db.Column(db.UTCTimestamp, default=datetime.utcnow, index=True)
-    modified = db.Column(
-        db.UTCTimestamp, default=datetime.utcnow, onupdate=datetime.utcnow
-    )
+    created = db.Column(db.UTCTimestamp, default=utcnow, index=True)
+    modified = db.Column(db.UTCTimestamp, default=utcnow, onupdate=utcnow)
 
     user = db.relationship(User)
     section = db.relationship(Section)

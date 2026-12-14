@@ -1,6 +1,5 @@
-from datetime import datetime
-
 from api import db
+from api.utils.dates import utcnow
 
 
 class AnonymousUser:
@@ -34,10 +33,8 @@ class User(db.AlchemyBase, AnonymousUser):
         db.Boolean, nullable=False, default=False, index=True
     )
     colorize_icons = db.Column(db.Boolean, nullable=False, default=False)
-    created = db.Column(db.UTCTimestamp, default=datetime.utcnow)
-    modified = db.Column(
-        db.UTCTimestamp, default=datetime.utcnow, onupdate=datetime.utcnow
-    )
+    created = db.Column(db.UTCTimestamp, default=utcnow)
+    modified = db.Column(db.UTCTimestamp, default=utcnow, onupdate=utcnow)
 
     # `collection` defined via backref in api.models.release.UserRelease
 

@@ -1,6 +1,5 @@
-from datetime import datetime
-
 from api import db
+from api.utils.dates import utcnow
 
 from .user import User
 
@@ -20,7 +19,7 @@ class Stream(db.AlchemyBase):
     entity_id = db.Column(db.BigInteger, nullable=False, index=True, unique=True)
     entity_type = db.Column(db.String(16), index=True)
     source_entity_id = db.Column(db.BigInteger, nullable=False, index=True)
-    posted = db.Column(db.UTCTimestamp, default=datetime.utcnow, index=True)
+    posted = db.Column(db.UTCTimestamp, default=utcnow, index=True)
     is_legacy = db.Column(db.Boolean, nullable=False, default=False, index=True)
 
 

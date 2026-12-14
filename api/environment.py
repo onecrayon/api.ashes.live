@@ -10,6 +10,7 @@ from pydantic_settings import BaseSettings
 
 class ApplicationSettings(BaseSettings):
     site_name: str = "Ashes.live"
+    site_host: str | None = None
     env: str = "production"
 
     allow_exports: bool = False
@@ -42,6 +43,10 @@ class ApplicationSettings(BaseSettings):
     sendgrid_api_key: str | None = None
     sendgrid_invite_template: str | None = None
     sendgrid_reset_template: str | None = None
+
+    # Maintenance mode
+    maintenance_mode: bool = False
+    maintenance_mode_description: str = "Disallowed: site is in maintenance mode."
 
     @property
     def access_token_expiry(self) -> int:
