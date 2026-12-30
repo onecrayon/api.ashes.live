@@ -124,6 +124,8 @@ def list_cards(
             query = re.escape(query)
             # Unescape spaces, because re.escape is a little too aggressive
             query = query.replace(r"\ ", " ")
+            # Older search text omits apostrophes. Only make them optional inside words.
+            query = re.sub(r"(?<=\w)'(?=\w)", "['‘’]?", query)
             # Make sure that the last character is an alphabet character
             if allow_prefixes and not re.search(r"[a-z]$", query, flags=re.I):
                 allow_prefixes = False

@@ -1,3 +1,4 @@
+import pytest
 from fastapi import status
 from fastapi.testclient import TestClient
 from sqlalchemy import select
@@ -41,6 +42,37 @@ def test_card_filters_query(client: TestClient, session: db.Session):
     response = client.get("/v2/cards", params={"q": "alteration"})
     assert response.status_code == status.HTTP_200_OK, response.json()
     assert len(response.json()["results"]) == 3, names_from_results(response)
+
+
+@pytest.mark.parametrize(
+    "search_name", ["Natures Call", "Nature's Call", "Nature’s Call"]
+)
+def test_card_query_apostrophes(client: TestClient, session: db.Session, search_name):
+    release = session.scalar(
+        select(Release).where(
+            Release.stub == "master-set", Release.is_legacy.is_(False)
+        )
+    )
+    card = create_card(
+        session,
+        name="Nature's Call",
+        card_type="Action Spell",
+        placement="Discard",
+        release=release,
+    )
+    # Older search text was stored without apostrophes, even in card names.
+    card.search_text = search_name
+    session.commit()
+
+    for query in ("nature's", "nature’s ca", '"nature\'s call"'):
+        response = client.get("/v2/cards", params={"q": query})
+        assert response.status_code == status.HTTP_200_OK, response.json()
+        assert names_from_results(response) == [card.name]
+
+    # Wrapping quotes still disable prefix matching.
+    response = client.get("/v2/cards", params={"q": "'nature's ca'"})
+    assert response.status_code == status.HTTP_200_OK, response.json()
+    assert names_from_results(response) == []
 
 
 def test_card_filters_card_type(client: TestClient, session: db.Session):
